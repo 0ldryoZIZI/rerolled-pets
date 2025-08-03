@@ -1,0 +1,113 @@
+loadstring(game:HttpGet("https://raw.githubusercontent.com/0ldryoZIZI/Hub.growagarden/refs/heads/main/Unli-Script"))()
+
+-- GUI Base
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+ScreenGui.Name = "scriptHubX"
+
+local Frame = Instance.new("Frame", ScreenGui)
+Frame.Size = UDim2.new(0, 270, 0, 200)
+Frame.Position = UDim2.new(0.4, 0, 0.4, 0)
+Frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Frame.BorderSizePixel = 0
+Frame.Active = true
+Frame.Draggable = true
+
+local Title = Instance.new("TextLabel", Frame)
+Title.Text = "🧬 Mutation Randomizer"
+Title.Font = Enum.Font.GothamBold
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.BackgroundTransparency = 1
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.TextSize = 16
+
+-- ESP Toggle
+local ESPButton = Instance.new("TextButton", Frame)
+ESPButton.Size = UDim2.new(0.8, 0, 0, 30)
+ESPButton.Position = UDim2.new(0.1, 0, 0.2, 0)
+ESPButton.Text = "ESP: On"
+ESPButton.BackgroundColor3 = Color3.fromRGB(120, 60, 255)
+ESPButton.TextColor3 = Color3.new(1, 1, 1)
+ESPButton.Font = Enum.Font.GothamBold
+ESPButton.TextSize = 14
+ESPButton.MouseButton1Click:Connect(function()
+	if ESPButton.Text == "ESP: On" then
+		ESPButton.Text = "ESP: Off"
+		ESPButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+	else
+		ESPButton.Text = "ESP: On"
+		ESPButton.BackgroundColor3 = Color3.fromRGB(120, 60, 255)
+	end
+end)
+
+-- Submit Pet Button
+local SubmitPet = Instance.new("TextButton", Frame)
+SubmitPet.Size = UDim2.new(0.8, 0, 0, 30)
+SubmitPet.Position = UDim2.new(0.1, 0, 0.45, 0)
+SubmitPet.Text = "🖐️ Submit Pet"
+SubmitPet.BackgroundColor3 = Color3.fromRGB(255, 145, 0)
+SubmitPet.TextColor3 = Color3.new(1, 1, 1)
+SubmitPet.Font = Enum.Font.GothamBold
+SubmitPet.TextSize = 14
+
+-- Fake Pet Slot Simulation
+local PetSlot = Instance.new("TextLabel", Frame)
+PetSlot.Size = UDim2.new(0.8, 0, 0, 25)
+PetSlot.Position = UDim2.new(0.1, 0, 0.35, 0)
+PetSlot.Text = "Selected Pet: None"
+PetSlot.BackgroundTransparency = 1
+PetSlot.TextColor3 = Color3.fromRGB(0, 255, 127)
+PetSlot.Font = Enum.Font.Gotham
+PetSlot.TextSize = 13
+
+SubmitPet.MouseButton1Click:Connect(function()
+	PetSlot.Text = "Selected Pet: 🌱 Garden Pet"
+	wait(0.2)
+	PetSlot.Text = "Selected Pet: 🔁 Submitting..."
+	wait(0.5)
+	PetSlot.Text = "Selected Pet: ✅ Ready to Mutate"
+end)
+
+-- Mutation list
+local mutations = {
+	"Shiny", "Inverted", "Frozen", "Windy", "Mega", "Tiny",
+	"Golden", "IronSkin", "Rainbow", "Shocked", "Radiant", "Ascended"
+}
+
+-- Reroll Button
+local RerollButton = Instance.new("TextButton", Frame)
+RerollButton.Size = UDim2.new(0.8, 0, 0, 30)
+RerollButton.Position = UDim2.new(0.1, 0, 0.63, 0)
+RerollButton.Text = "Reroll"
+RerollButton.BackgroundColor3 = Color3.fromRGB(130, 130, 130)
+RerollButton.TextColor3 = Color3.new(1, 1, 1)
+RerollButton.Font = Enum.Font.GothamBold
+RerollButton.TextSize = 14
+
+-- Mutation display
+local MutationText = Instance.new("TextLabel", Frame)
+MutationText.Size = UDim2.new(1, 0, 0, 25)
+MutationText.Position = UDim2.new(0, 0, 0.84, 0)
+MutationText.Text = "Mutation: None"
+MutationText.BackgroundTransparency = 1
+MutationText.TextColor3 = Color3.fromRGB(0, 255, 0)
+MutationText.Font = Enum.Font.GothamSemibold
+MutationText.TextSize = 16
+
+-- Reroll Logic
+RerollButton.MouseButton1Click:Connect(function()
+	if PetSlot.Text ~= "Selected Pet: ✅ Ready to Mutate" then
+		MutationText.Text = "Mutation: ❌ No Pet Submitted"
+		return
+	end
+	RerollButton.Text = "Rerolling..."
+	RerollButton.AutoButtonColor = false
+	for i = 1, 20 do
+		local randomMutation = mutations[math.random(1, #mutations)]
+		MutationText.Text = "Mutation: " .. randomMutation
+		wait(0.05)
+	end
+	local final = mutations[math.random(1, #mutations)]
+	MutationText.Text = "Mutation: " .. final
+	RerollButton.Text = "Reroll"
+	RerollButton.AutoButtonColor = true
+end)
